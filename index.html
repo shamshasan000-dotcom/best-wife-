@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen Eaman | From Shams</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root { --pink: #ff4d94; --gold: #ffd700; --deep-red: #800000; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background: #000; color: white; height: 100vh; overflow: hidden; }
+
+        .step { display: none; position: absolute; inset: 0; width: 100%; height: 100%; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 25px; transition: 0.8s ease-in-out; }
+        .active { display: flex; animation: fadeIn 1s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Step Colors & Designs */
+        #step1 { background: radial-gradient(circle, #3a002a, #000); }
+        #step2 { background: #1a1a2e; } /* Night Theme */
+        #step3 { background: #f7f3e9; color: #333; } /* Vintage Paper */
+        #step4 { background: linear-gradient(135deg, #e94560, #1a1a2e); } /* Modern Love */
+        #step5 { background: #000; border: 5px solid var(--gold); } /* Golden Box */
+        #step6 { background: #fffaf0; color: #222; } /* Letter White */
+        #step7 { background: radial-gradient(circle, #ff4d94, #2a001a); } /* Pink Glow */
+        #step8 { background: #0a0a1a; } /* Starry Sky */
+        #step9 { background: #111; } /* Dark Romantic */
+        #step10 { background: radial-gradient(circle, #800000, #000); } /* Deep Red */
+
+        /* Special Components */
+        .heart-beat { font-size: 8rem; animation: pulse 1s infinite; filter: drop-shadow(0 0 20px var(--pink)); }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+        
+        .envelope { width: 280px; height: 180px; background: #e0d9cc; position: relative; border-radius: 0 0 10px 10px; cursor: pointer; }
+        .flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 100px solid #d4cbb9; transition: 0.5s; transform-origin: top; }
+        .open .flap { transform: rotateX(180deg); }
+
+        .stars { color: var(--gold); font-size: 1.5rem; letter-spacing: 15px; animation: twinkle 2s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        #typewriter { font-family: 'Great Vibes'; font-size: 2.2rem; line-height: 1.3; font-weight: bold; width: 90%; }
+        
+        .btn {
+            margin-top: 40px; padding: 18px 50px; background: var(--pink); border: none;
+            color: white; border-radius: 50px; font-weight: bold; font-size: 1.3rem; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,77,148,0.4);
+        }
+        .btn:hover { transform: scale(1.05); background: #ff1a75; }
+
+        .floating-bubbles { position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+
+    <div class="step active" id="step1">
+        <h3 style="letter-spacing: 8px; color: var(--gold);">TO THE BEST GIRL</h3>
+        <h1 style="font-family: 'Great Vibes'; font-size: 5.5rem; color: var(--pink);">Eaman Malik</h1>
+        <p style="font-size: 1.5rem;">From Your Shams ❤️</p>
+        <button class="btn" onclick="nextStep(2)">Enter Our World ➜</button>
+    </div>
+
+    <div class="step" id="step2">
+        <h2 style="font-size: 2.5rem; line-height: 1.5;">Kya aapko pata hai Baby?<br><span style="color: var(--pink);">Aap duniya ki sabse acchi Girlfriend ho!</span></h2>
+        <div style="font-size: 5rem; margin-top: 20px;">👑</div>
+        <button class="btn" onclick="nextStep(3)">Sach Mein? ➜</button>
+    </div>
+
+    <div class="step" id="step3">
+        <h1>Ek purana khat aapke liye... ✉️</h1>
+        <div class="envelope" onclick="this.classList.add('open'); document.getElementById('btn3').style.display='block';">
+            <div class="flap"></div>
+            <p style="padding-top: 80px; font-weight: bold;">Tap to Read</p>
+        </div>
+        <button class="btn" id="btn3" style="display:none;" onclick="nextStep(4)">Unlock ➜</button>
+    </div>
+
+    <div class="step" id="step4">
+        <h2 style="margin-bottom: 20px;">Hamari Yaadein ✨</h2>
+        <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px; margin: 10px; width: 85%;" onclick="this.innerText='Aap meri Begumm ho, mera sukoon ho ❤️'">Tap to Reveal 1</div>
+        <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px; margin: 10px; width: 85%;" onclick="this.innerText='Aapke bina Shams adhoora hai 💍'">Tap to Reveal 2</div>
+        <button class="btn" onclick="nextStep(5)">Aage Chalein ➜</button>
+    </div>
+
+    <div class="step" id="step5">
+        <div class="heart-beat">❤️</div>
+        <h2 style="margin-top: 30px; font-size: 2.5rem;">Dhadkan sirf Eaman ke liye...</h2>
+        <button class="btn" onclick="nextStep(6)">Feel the Love ➜</button>
+    </div>
+
+    <div class="step" id="step6">
+        <div id="typewriter"></div>
+        <button class="btn" id="btn6" style="display:none;" onclick="nextStep(7)">Ek Surprise ➜</button>
+    </div>
+
+    <div class="step" id="step7">
+        <h1 style="font-family: 'Pacifico'; font-size: 3rem; color: var(--gold);">My Baby... My Life!</h1>
+        <p style="font-size: 1.4rem; margin-top: 20px; max-width: 300px;">Aapki har ada, aapki har muskurahat Shams ki jaan le leti hai.</p>
+        <button class="btn" onclick="nextStep(8)">Sky of Love 🌌</button>
+    </div>
+
+    <div class="step" id="step8">
+        <div class="stars">✨ ⭐ ✨ ⭐ ✨</div>
+        <h1 style="font-family: 'Great Vibes'; font-size: 4rem; color: var(--pink); margin: 30px 0;">Eaman & Shams</h1>
+        <p>Sitaron mein likha hai humara sath...</p>
+        <button class="btn" onclick="nextStep(9)">The Promise 💍</button>
+    </div>
+
+    <div class="step" id="step9">
+        <div style="font-size: 7rem; animation: float 3s infinite;">💍</div>
+        <h2 style="font-size: 2.2rem; margin-top: 20px;">Begumm, kya aap hamesha Shams ki banke rahengi?</h2>
+        <button class="btn" style="background: #2ecc71;" onclick="nextStep(10)">Hamesha! ❤️</button>
+        <button class="btn" style="background: #e74c3c; margin-left: 10px;" onmouseover="moveNo(this)">No</button>
+    </div>
+
+    <div class="step" id="step10">
+        <h1 style="font-family: 'Great Vibes'; font-size: 5rem; color: var(--gold);">I Love You Forever</h1>
+        <p style="font-size: 2rem;">Eaman Malik ❤️ Shams</p>
+        <div style="font-size: 3rem; margin-top: 20px;">✨ 💍 ✨</div>
+        <p style="margin-top: 30px; opacity: 0.8;">Aap duniya ki best Girlfriend aur meri hone wali Begumm ho.</p>
+        <button class="btn" onclick="location.reload()">Replay Our Story</button>
+    </div>
+
+    <script>
+        let current = 1;
+        const music = document.getElementById('bgMusic');
+
+        function nextStep(n) {
+            if(n === 2) music.play();
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step${n}`).classList.add('active');
+            current = n;
+            if(n === 6) runLetter();
+        }
+
+        function moveNo(btn) {
+            btn.style.position = 'absolute';
+            btn.style.left = Math.random() * 70 + 'vw';
+            btn.style.top = Math.random() * 70 + 'vh';
+        }
+
+        function runLetter() {
+            const msg = "Meri Pyari Eaman Malik... Aaj ye Shams puri duniya ke samne kehta hai ki aap jaisa koi nahi. Aap meri Queen ho, meri Begumm ho aur meri sabse pyaari Baby ho. I Love You to the moon and back! ❤️";
+            let i = 0;
+            const element = document.getElementById('typewriter');
+            element.innerHTML = "";
+            function type() {
+                if(i < msg.length) {
+                    element.innerHTML += msg.charAt(i);
+                    i++; setTimeout(type, 65);
+                } else { document.getElementById('btn6').style.display = 'block'; }
+            }
+            type();
+        }
+    </script>
+</body>
+</html>
